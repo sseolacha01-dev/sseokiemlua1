@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSEO KIẾM LÚA — Đa Nguồn Link</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --bg-card: rgba(14, 22, 46, 0.82);
+      --border: rgba(99, 132, 255, 0.22);
+      --text: #eef3ff;
+      --muted: #98a6cc;
+      --primary: #3b6cff;
+      --primary-2: #7c4dff;
+      --cyan: #49d6ff;
+      --green: #22d38a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(59, 108, 255, 0.22), transparent 55%),
+        linear-gradient(to right, rgba(120, 150, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 150, 255, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 24, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(124, 77, 255, 0.55);
+      box-shadow: 0 0 16px rgba(73, 214, 255, 0.25);
+      display: grid;
+      place-items: center;
+      background: #0d1326;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      background: linear-gradient(90deg, #ffffff 0%, #67b8ff 60%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(20, 32, 68, 0.7);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+
+    .pill:hover { border-color: rgba(124, 77, 255, 0.7); transform: translateY(-1px); }
+
+    .pill.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border: none;
+      font-weight: 600;
+    }
+
+    /* Main Hero */
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 20px 44px;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(73, 214, 255, 0.3);
+      background: rgba(73, 214, 255, 0.08);
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+
+    h1 .sub-line {
+      display: block;
+      margin-top: 8px;
+      font-size: clamp(20px, 3.2vw, 34px);
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .desc {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #3b6cff 0%, #7c4dff 100%);
+      border: none;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(79, 98, 255, 0.35);
+    }
+
+    .btn-main:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+    .btn-ghost {
+      background: rgba(15, 24, 52, 0.85);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { border-color: var(--cyan); }
+
+    /* Pricing / Packages Banner */
+    .banner-card {
+      width: 100%;
+      text-align: left;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: 0.2s ease;
+    }
+
+    .banner-card:hover {
+      border-color: rgba(124, 77, 255, 0.75);
+      box-shadow: 0 0 24px rgba(124, 77, 255, 0.16);
+    }
+
+    .banner-title { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+    .banner-sub { font-size: 13px; color: var(--muted); }
+
+    /* 3 Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .stat-value.green { color: var(--green); }
+
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    /* Link Shortener / Bypass Sandbox */
+    .sandbox {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: none;
+    }
+
+    .sandbox.open { display: block; }
+
+    .sandbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #080d1d;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .step-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(8, 13, 29, 0.9);
+      border: 1px dashed rgba(73, 214, 255, 0.35);
+      display: none;
+    }
+
+    .step-box.active { display: block; }
+
+    /* Pricing Modal / Section */
+    .pricing-section {
+      display: none;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-section.open { display: block; }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .plan {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(9, 15, 34, 0.8);
+    }
+
+    .plan h4 { font-size: 15px; margin-bottom: 6px; }
+    .plan .price { font-size: 20px; font-weight: 800; color: var(--cyan); margin-bottom: 8px; }
+    .plan p { font-size: 13px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(7, 11, 24, 0.88);
+    }
+
+    .footer-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-left .mini-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(124, 77, 255, 0.5);
+      display: grid;
+      place-items: center;
+      background: #0d1326;
+    }
+
+    .footer-left .mini-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Simple Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 400px;
+      background: #0e162e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .modal h3 { margin-bottom: 12px; }
+    .modal input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070b18;
+      color: #fff;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .stats-grid, .plans { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-logo">
+          <!-- Thay src bằng đường dẫn file ảnh logo SSEO của mày (31807013-9523-4931-afdc-7c56380cabd2.webp) -->
+          <img src="sseo-logo.webp" alt="SSEO Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none;width:22px;height:22px;" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 6v6c0 5.2 3.4 9.8 8 11 4.6-1.2 8-5.8 8-11V6l-8-4z" stroke="#49d6ff" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-name">SSEO</span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="active" href="#top">Trang chủ</a>
+        <a href="https://discord.gg/9jJvwk7yN" target="_blank" rel="noopener noreferrer">Liên hệ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="pill" id="langBtn" title="Ngôn ngữ">VN</button>
+        <button class="pill" onclick="openModal('login')">Đăng Nhập</button>
+        <button class="pill primary" onclick="openModal('register')">Đăng Ký</button>
+        <button class="pill" onclick="openModal('admin')" title="Bảo mật">🛡️</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="kicker">SSEO KIẾM LÚA - UY TÍN - CHẤT LƯỢNG - MINH BẠCH</div>
+
+    <h1>
+      SSEO KIẾM LÚA
+      <span class="sub-line">Đa Nguồn Link - Trả Thưởng Rõ Ràng - Không Đứt Gãy</span>
+    </h1>
+
+    <p class="desc">
+      Nền tảng vượt link kiếm tiền tự động 24/7 được tối ưu cho cả người dùng lẫn cộng tác viên, hỗ trợ đa nguồn liên kết, kiểm soát bước rõ ràng, hạn chế lỗi đứt gãy giữa chừng, cập nhật thống kê minh bạch theo thời gian thực và chi trả ổn định, nhanh chóng, không rườm rà.
+    </p>
+
+    <div class="cta-row">
+      <button class="btn btn-main" onclick="toggleSandbox(true)">⚡ NHẬN LINK &amp; VÀ KIẾM TIỀN NGAY →</button>
+      <a class="btn btn-ghost" href="https://discord.gg/9jJvwk7yN" target="_blank" rel="noopener noreferrer">💬 Discord Hỗ Trợ</a>
+    </div>
+
+    <div class="banner-card" onclick="togglePricing()">
+      <div>
+        <div class="banner-title">Truy Cập Bảng Giá &amp; Gói Vượt Link</div>
+        <div class="banner-sub">Xem CPM theo nguồn chiến dịch, hạn mức đối soát và cấu hình gói CTV</div>
+      </div>
+      <div>→</div>
+    </div>
+
+    <section class="pricing-section" id="pricingSection">
+      <div class="sandbox-top">
+        <strong>Bảng Giá &amp; Gói Vượt Link (Demo)</strong>
+        <button class="pill" onclick="togglePricing()">Đóng</button>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h4>Gói Cơ Bản</h4>
+          <div class="price">25.000đ / 1k</div>
+          <p>1 bước xác minh, hỗ trợ traffic VN &amp; quốc tế ổn định.</p>
+        </div>
+        <div class="plan">
+          <h4>Gói CTV Pro</h4>
+          <div class="price">42.000đ / 1k</div>
+          <p>Đa nguồn chiến dịch, chống rớt lượt, báo cáo real-time.</p>
+        </div>
+        <div class="plan">
+          <h4>Gói Doanh Nghiệp</h4>
+          <div class="price">Thỏa thuận</div>
+          <p>API riêng, tên miền tùy chỉnh, đối soát ưu tiên 24/7.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">Đa Nguồn</div>
+        <div class="stat-label">Liên kết chiến dịch ổn định</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">Real-Time</div>
+        <div class="stat-label">Thống kê lượt &amp; lúa rõ ràng</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value green">Hoạt Động 24/7</div>
+        <div class="stat-label">Không đứt gãy giữa chừng</div>
+      </div>
+    </div>
+
+    <section class="sandbox" id="sandbox">
+      <div class="sandbox-top">
+        <strong>Tạo &amp; Kiểm Tra Luồng Vượt Link</strong>
+        <button class="pill" onclick="toggleSandbox(false)">Đóng</button>
+      </div>
+      <div class="input-row">
+        <input id="targetUrl" type="url" placeholder="Dán link đích cần rút gọn (vd: https://example.com)..." />
+        <button class="btn btn-main" onclick="startFlow()">Tạo Link &amp; Chạy Thử</button>
+      </div>
+
+      <div class="step-box" id="stepBox">
+        <div id="stepStatus" style="margin-bottom:10px;color:var(--cyan);font-weight:600;"></div>
+        <div id="finalLinkWrap" style="display:none;">
+          <span style="font-size:13px;color:var(--muted);">Link đích đã mở khóa: </span>
+          <a id="finalLink" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--green);text-decoration:underline;"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-left">
+        <span class="mini-logo">
+          <img src="sseo-logo.webp" alt="SSEO" onerror="this.style.display='none';" />
+        </span>
+        <strong>SSEO</strong>
+        <span>2026</span>
+      </div>
+
+      <div>© 2026 SSEO - Dev By sseolacha</div>
+
+      <div class="footer-right">
+        <button class="pill" onclick="openModal('admin')">🛡️ Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <h3 id="modalTitle">Đăng Nhập</h3>
+      <input type="text" placeholder="Tên đăng nhập / Email" />
+      <input type="password" placeholder="Mật khẩu" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+        <button class="pill" onclick="closeModal()">Hủy</button>
+        <button class="pill primary" onclick="closeModal()">Xác Nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let countdownTimer = null;
+
+    function toggleSandbox(forceState) {
+      const el = document.getElementById('sandbox');
+      const next = typeof forceState === 'boolean' ? forceState : !el.classList.contains('open');
+      el.classList.toggle('open', next);
+      if (next) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function togglePricing() {
+      document.getElementById('pricingSection').classList.toggle('open');
+    }
+
+    function startFlow() {
+      const raw = document.getElementById('targetUrl').value.trim();
+      const url = raw || 'https://discord.gg/9jJvwk7yN';
+      const stepBox = document.getElementById('stepBox');
+      const status = document.getElementById('stepStatus');
+      const finalWrap = document.getElementById('finalLinkWrap');
+      const finalLink = document.getElementById('finalLink');
+
+      clearInterval(countdownTimer);
+      stepBox.classList.add('active');
+      finalWrap.style.display = 'none';
+
+      let sec = 5;
+      status.textContent = `Đang xác minh nguồn liên kết... còn ${sec}s`;
+
+      countdownTimer = setInterval(() => {
+        sec -= 1;
+        if (sec > 0) {
+          status.textContent = `Đang xác minh nguồn liên kết... còn ${sec}s`;
+        } else {
+          clearInterval(countdownTimer);
+          status.textContent = 'Hoàn tất xác minh! Sẵn sàng chuyển hướng.';
+          finalLink.href = url;
+          finalLink.textContent = url;
+          finalWrap.style.display = 'block';
+        }
+      }, 1000);
+    }
+
+    function openModal(type) {
+      const titles = {
+        login: 'Đăng Nhập SSEO',
+        register: 'Đăng Ký Tài Khoản SSEO',
+        admin: 'Cổng Quản Trị Admin'
+      };
+      document.getElementById('modalTitle').textContent = titles[type] || 'SSEO';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+  </script>
+</body>
+</html>v
